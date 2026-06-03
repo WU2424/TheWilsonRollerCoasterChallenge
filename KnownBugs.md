@@ -22,4 +22,6 @@ This file tracks all known bugs of this program.
 
 - Applying force along the direction of velocity when not touching any segments sometimes feel like it has the wrong direction. This is because pressing right arrow is default to direction along velocity, while pressing left arrow is direction against velocity. So, it depends on the direction of the velocity. Somewhat confusing.
 
+- When applying force along the direction of velocity when the ball is airborne, it can tunnel and pass through the tracks.
+
 - If, when drawing a line, there are jitters and a lot of curves, the line will be very jagged. This results in the apply force to body to not work well since it applied force along the slope between two segments. Too many short segments mean a lot of change in force direction, resulting in inconsistent acceleration. Jagged does not mean zig zag here. Try shivering hand a bit while drawing a line, or drawing very slowly using the table's friction to interfere with dragging the mouse and you will see the effect. (This is also shown towards the end of the video).
