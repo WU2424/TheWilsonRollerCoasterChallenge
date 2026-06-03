@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roller Coaster Challenge</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+</head>
+
+<body>
+<div class="app-container">
+    <header>
+        <h1>Roller Coaster Challenge</h1>
+    </header>
+
+    <div id="canvas-container">
+        <div id="canvas"></div>
+    </div>
+
+    <div id="controls">
+        <div class="control-group">
+            <button id="circleButton" type="button">Circle</button>
+            <button id="lineButton" type="button">Line</button>
+            <button id="customButton" type="button">Custom Shape</button>
+            <button id="drawButton" type="button">Draw Shape</button>
+        </div>
+        
+        <div class="control-group">
+            <button id="cartButton" type="button">Create Cart</button>
+            <button id="deleteButton" type="button">Delete Line</button>
+            <button id="moveButton" type="button">Move Line</button>
+            <button id="clearAllButton" type="button" class="danger-btn">Clear All</button>
+        </div>
+
+        <div class="control-group">
+            <button id="loopButton" type="button" class="toggle-btn">Loop Mode: OFF</button>
+            <button id="challengeModeButton" type="button" class="toggle-btn">Challenge Mode: OFF</button>
+        </div>
+
+        <div class="control-group">
+            <label for="gravityInput">Gravity:</label>
+            <input type="number" id="gravityInput" value="10" step="0.1">
+        </div>
+
+        <div class="control-group">
+            <button id="spawnBallButton" type="button" style="display:none">Spawn Ball</button>
+            <button id="resetChallengeButton" type="button" style="display:none">Reset Challenge</button>
+            <select id="levelSelect" style="display:none"></select>
+        </div>
+    </div>
+</div>
+
+<div id="circleModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeCircleModal">&times;</span>
+        <h3>Create Circle</h3>
+        <label for="circleRadius">Radius:</label>
+        <input type="number" id="circleRadius" value="60"><br><br>
+        <label for="circleMass">Mass:</label>
+        <input type="number" id="circleMass" value="1"><br><br>
+        <label for="circleFriction">Friction:</label>
+        <input type="number" id="circleFriction" step="0.1" value="0.1"><br><br>
+        <label for="circleFrictionStatic">Static Friction:</label>
+        <input type="number" id="circleFrictionStatic" step="0.1" value="0.5"><br><br>
+        <label for="circleFrictionAir">Air Friction:</label>
+        <input type="number" id="circleFrictionAir" step="0.01" value="0.01"><br><br>
+        <label for="circlePowered">Powered:</label>
+        <input type="checkbox" id="circlePowered"><br><br>
+        <button id="createCircleFinal">Create</button>
+    </div>
+</div>
+
+<div id="lineModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeLineModal">&times;</span>
+        <h3>Line Settings</h3>
+        <label for="lineFriction">Friction:</label>
+        <input type="number" id="lineFriction" step="0.1" value="0.1"><br><br>
+        <button id="createLineFinal">Create Line</button>
+    </div>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
